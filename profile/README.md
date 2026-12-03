@@ -1,23 +1,32 @@
+<p align="center">
+  <a href="https://faberops.dev">
+    <img src="https://faberops.dev/og-card.png" alt="Faber by FaberOps: open source Kubernetes operator for reliability, security and operations" width="100%" />
+  </a>
+</p>
+
 # FaberOps
 
-**Curated autonomous operations for Kubernetes.**
+**Faber is an open source Kubernetes operator for reliability, security and operations.**
 
-FaberOps builds **Faber**, a lean, Kubernetes-native remediation operator and bounded Go agent SDK, alongside the **FaberOps Catalog** of curated, eval-verified operational solutions.
+Faber runs inside your cluster and works across Kubernetes manifests, Terraform or OpenTofu definitions, and application code. Every proposed change is validated offline in a zero-egress gVisor sandbox before a pull request reaches your team.
 
 ## Repositories
 
-- **[faberops/faber](https://github.com/faberops/faber)**: The Faber Kubernetes operator (`faberops.dev/v1alpha1`), `faberctl` CLI, Helm chart (`oci://ghcr.io/faberops/charts/faber`), zero-egress `faber-sandbox` image, and Apache-2.0 `pkg/engine` Go SDK.
-- **`faberops/catalog`** *(coming soon)*: Versioned, Cosign-signed OCI catalog of curated Inputs, Tools, Outputs, and Recipes spanning Security & CVE Response, GitOps Self-Healing, Silent Failure Recovery, Platform Hygiene, and FinOps.
+- **[faberops/faber](https://github.com/faberops/faber)** (`AGPL-3.0-or-later` + Commercial): The Kubernetes operator (`faberops.dev/v1beta1`), standalone **Proba** web console (`ghcr.io/faberops/proba`), `faberctl` CLI, Helm chart (`oci://ghcr.io/faberops/charts/faber`), and zero-egress sandbox validator images.
+- **[faberops/catalog](https://github.com/faberops/catalog)** (`Apache-2.0`): Cosign-signed OCI Catalog (`oci://ghcr.io/faberops/catalog:v2`) of plain-YAML playbooks, connectors, failure signatures, and sandbox validators covering reliability, post-quantum TLS readiness and migration, CVE patching, and GitOps upgrades.
 
-## Core Principles
+## Security and Trust Model
 
-- **Zero-cost healthy path**: Deterministic pre-checks and watches short-circuit healthy clusters for `$0.00`.
-- **Zero-egress validation sandboxes**: Untrusted edits and offline manifest validation run inside isolated `kubernetes-sigs/agent-sandbox` pods with zero credentials and zero network egress.
-- **Progressive autonomy**: Start in `Observe` or checkpointed `HITL` approvals and graduate proven workflows safely.
-- **Documentation as product**: Every release ships with CI-verified reference docs, runnable samples, and real `kind` cluster E2E tests.
+- **Zero-cost healthy path:** Deterministic CEL pre-checks and HTTP ETag dependency polls short-circuit healthy runs at `$0.00` before any model call.
+- **Zero-egress gVisor sandboxes:** Untrusted edits and offline validators (`kubeconform`, `helm`, `go test`, or your own validator image) run in ephemeral pods with `networkPolicy.egress: []`, `automountServiceAccountToken: false`, and no Secrets.
+- **Evidence-bound pull requests:** A SHA-256 verdict digest binds the validator pass to the exact diff alongside hard operator-side blast-radius caps (`allowPaths`, `maxFiles`, `maxLines`, secret scanning).
+- **Graduated trust:** Playbooks start at read-only `Observe` or human-in-the-loop (`HITL`) and earn higher autonomy (`AITL`, `Auto`) only on verified post-merge outcomes, with instant pause (`faberctl pause --all`) and automatic revert PRs on failure.
 
 ## Links
 
-- Website: [faberops.dev](https://faberops.dev)
-- Documentation: [faberops/faber/docs](https://github.com/faberops/faber/tree/main/docs) (publishing to `docs.faberops.dev`)
+- Website and live Proba preview: [faberops.dev](https://faberops.dev)
+- Post-quantum TLS migration guide: [faberops.dev/pqc](https://faberops.dev/pqc/)
+- 7-day read-only pilot: [faberops.dev/pilot](https://faberops.dev/pilot/)
+- Signed Catalog explorer: [faberops.dev/catalog](https://faberops.dev/catalog/)
+- Documentation: [faberops.dev/docs](https://faberops.dev/docs/)
 - Commercial licensing: `sales@faberops.dev`
